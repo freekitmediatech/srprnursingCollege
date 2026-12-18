@@ -46,13 +46,13 @@ export function ProgramDetail({ program }: { program: Program }) {
         ]}
       />
       <div className="actions mt-3">
-        <Link className="btn" href="/contact#enquiry">Enquire about {program.name}</Link>
+        <Link className="btn-ed btn-dark" href="/contact#enquiry">Enquire about {program.name}</Link>
         {program.brochureUrl ? (
-          <a className="btn btn-outline" href={program.brochureUrl} target="_blank" rel="noreferrer">
+          <a className="btn-ed" href={program.brochureUrl} target="_blank" rel="noreferrer">
             Download Syllabus / Brochure
           </a>
         ) : (
-          <Link className="btn btn-outline" href="/admissions">View Fee Structure &amp; Admissions</Link>
+          <Link className="btn-ed" href="/admissions">View Fee Structure &amp; Admissions</Link>
         )}
       </div>
     </>
@@ -62,8 +62,8 @@ export function ProgramDetail({ program }: { program: Program }) {
 export function AboutSections() {
   return (
     <>
-      <section>
-        <h2>Institution Overview</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Institution Overview</h2>
         <Facts
           items={[
             { label: "Registered Name", value: site.registeredName ?? site.name },
@@ -74,8 +74,8 @@ export function AboutSections() {
         />
       </section>
 
-      <section>
-        <h2>Vision, Mission &amp; Core Values</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Vision, Mission &amp; Core Values</h2>
         <div className="grid-2">
           <article className="card-soft">
             <p className="eyebrow">Vision</p>
@@ -100,8 +100,8 @@ export function AboutSections() {
         </div>
       </section>
 
-      <section>
-        <h2>Management &amp; Leadership</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Management &amp; Leadership</h2>
         <p className="muted mb-2">
           Profiles, qualifications, photographs, and messages from the leadership team will appear here once verified.
         </p>
@@ -152,8 +152,8 @@ export function AboutSections() {
 
 export function AdmissionsSections() {
   return (
-    <section>
-      <h2>Fee Structure &amp; Financial Information</h2>
+    <section className="page-section">
+      <h2 className="sub-heading mb-2">Fee Structure &amp; Financial Information</h2>
       <p className="muted mb-2">
         Academic Session: {feeStructure.academicYear ?? "To be announced"}. Official fee notifications are published prior to counselling.
       </p>
@@ -219,8 +219,8 @@ export function AdmissionsSections() {
 export function FacultySection() {
   return (
     <>
-      <section>
-        <h2>Academic Departments</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Academic Departments</h2>
         <div className="grid-3">
           {departments.map((dept) => (
             <div key={dept} className="card" style={{ padding: "20px 22px" }}>
@@ -233,8 +233,8 @@ export function FacultySection() {
         </div>
       </section>
 
-      <section>
-        <h2>Teaching Faculty</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Teaching Faculty</h2>
         {!faculty.length ? (
           <div className="notice">
             Verified faculty profiles—including photographs, qualifications, specialisations, designations, and teaching experience—will be published here once received from management.
@@ -268,8 +268,8 @@ export function FacultySection() {
 export function CampusSection() {
   return (
     <>
-      <section>
-        <h2>Campus &amp; Laboratory Facilities</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Campus &amp; Laboratory Facilities</h2>
         <p className="muted mb-2">
           Core nursing laboratories, paramedical training spaces, and residential facilities tracked for verification.
         </p>
@@ -287,8 +287,8 @@ export function CampusSection() {
         <FacilityFilterGrid />
       </section>
 
-      <section>
-        <h2>Hospital &amp; Clinical Training</h2>
+      <section className="page-section">
+        <h2 className="sub-heading mb-2">Hospital &amp; Clinical Training</h2>
         <Facts
           items={[
             { label: "Associated Hospital", value: clinicalTraining.hospitalName },
@@ -314,8 +314,8 @@ export function CampusSection() {
 
 export function StudentLifeSection() {
   return (
-    <section>
-      <h2>Student Development &amp; Campus Life</h2>
+    <section className="page-section">
+      <h2 className="sub-heading mb-2">Student Development &amp; Campus Life</h2>
       <div className="grid-2">
         {studentDevelopment.map((item) => (
           <article key={item.title} className="card">
@@ -348,8 +348,8 @@ export function StudentLifeSection() {
 
 export function RecognitionSection() {
   return (
-    <section>
-      <h2>Regulatory Approvals &amp; Official Documents</h2>
+    <section className="page-section">
+      <h2 className="sub-heading mb-2">Regulatory Approvals &amp; Official Documents</h2>
       <p className="muted mb-2">
         Copies of institutional registration, university affiliation, and Nursing / Paramedical Council permissions will be linked below once uploaded.
       </p>
@@ -395,10 +395,10 @@ export function RecognitionSection() {
 export function ContactSection() {
   const c = site.contact;
   return (
-    <section>
+    <section className="page-section">
       <div className="grid-2" style={{ alignItems: "start" }}>
         <div>
-          <h2>Official Contact Details</h2>
+          <h2 className="sub-heading mb-2">Official Contact Details</h2>
           <Facts
             items={[
               { label: "Official Phone", value: c.phone },
@@ -412,7 +412,7 @@ export function ContactSection() {
           />
           <div className="actions mt-3">
             {c.mapsUrl ? (
-              <a className="btn btn-outline" href={c.mapsUrl} target="_blank" rel="noreferrer">
+              <a className="btn-ed btn-dark" href={c.mapsUrl} target="_blank" rel="noreferrer">
                 Open in Google Maps
               </a>
             ) : (

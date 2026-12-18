@@ -45,16 +45,19 @@ export default async function Route({ params }: Props) {
     <>
       <section className="top">
         <Rise>
-          <h1>{page.title}</h1>
+          <span className="label" style={{ color: "var(--teal)", marginBottom: "12px" }}>
+            SRPR Nursing College
+          </span>
+          <h1 style={{ fontSize: "clamp(40px, 6vw, 88px)", color: "var(--white)" }}>{page.title}</h1>
           <p className="lead">{page.intro}</p>
         </Rise>
       </section>
 
       {page.blocks.length > 0 && (
-        <section>
+        <section className="page-section">
           {page.blocks.map((b) => (
             <article key={b.heading} className="block">
-              <h2>{b.heading}</h2>
+              <h2 className="sub-heading">{b.heading}</h2>
               <p>{b.text}</p>
             </article>
           ))}
@@ -63,7 +66,7 @@ export default async function Route({ params }: Props) {
 
       {page.show === "about" && <AboutSections />}
       {page.show === "programs" && (
-        <section>
+        <section className="page-section">
           <ProgramList />
         </section>
       )}
@@ -74,7 +77,7 @@ export default async function Route({ params }: Props) {
       {page.show === "recognition" && <RecognitionSection />}
       {page.show === "contact" && <ContactSection />}
       {program && (
-        <section>
+        <section className="page-section">
           <ProgramDetail program={program} />
         </section>
       )}

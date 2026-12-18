@@ -158,7 +158,7 @@ export function EnquiryForm() {
             />
           </div>
           <div className="field full">
-            <button type="submit" className="btn">Prepare Enquiry</button>
+            <button type="submit" className="btn-ed btn-dark">Prepare Enquiry</button>
           </div>
         </form>
       )}
