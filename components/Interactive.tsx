@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Minus, Plus } from "lucide-react";
 import { programs, type CourseCategory } from "@/data/programs";
 import { facilities, type FacilityItem } from "@/data/campus";
 import { site } from "@/data/site";
@@ -179,9 +181,21 @@ export function FaqAccordion({ items }: { items: { q: string; a: string }[] }) {
               onClick={() => setOpenIdx(isOpen ? null : idx)}
             >
               {item.q}
-              <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+              <span aria-hidden="true">{isOpen ? <Minus size={18} /> : <Plus size={18} />}</span>
             </button>
-            {isOpen && <p className="faq-ans">{item.a}</p>}
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <p className="faq-ans">{item.a}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

@@ -4,8 +4,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ReactLenis } from "lenis/react";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Mail, MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
 import { site } from "@/data/site";
 import { pages } from "@/data/pages";
+import { PageTransition, Preloader } from "./Motion";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -14,7 +16,22 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
   const body = (
     <MotionConfig reducedMotion="user">
+      <Preloader />
       <a className="skip" href="#main">Skip to content</a>
+
+      {/* Clean Top Utility Bar (Reference 4 style) */}
+      <div className="utility-bar">
+        <div className="utility-left">
+          <span><Mail size={13} /> {site.contact.email ?? "admissions@srprnursing.edu.in (pending)"}</span>
+          <span><Phone size={13} /> {site.contact.phone ?? "Contact number pending"}</span>
+          <span><MapPin size={13} /> {site.place}</span>
+        </div>
+        <div className="utility-right">
+          <Link href="/recognition"><ShieldCheck size={13} /> Approvals</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+        </div>
+      </div>
+
       <header>
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
           {site.logo ? (
@@ -24,8 +41,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           )}
           <span>{site.name}</span>
         </Link>
-        <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? "Close" : "Menu"}
+        <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)} aria-label="Toggle navigation">
+          {open ? <X size={18} /> : <Menu size={18} />}
         </button>
         <nav className={open ? "open" : ""} aria-label="Primary navigation">
           {site.nav.map((slug) => {
@@ -43,11 +60,15 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             );
           })}
           <Link href="/contact#enquiry" className="nav-cta" onClick={() => setOpen(false)}>
-            Apply Now →
+            Apply Now <ArrowRight size={14} />
           </Link>
         </nav>
       </header>
-      <main id="main">{children}</main>
+
+      <main id="main">
+        <PageTransition>{children}</PageTransition>
+      </main>
+
       <footer>
         <div className="footer-grid">
           <div>
@@ -70,13 +91,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div>
-            <p className="eyebrow">Institution</p>
+            <p className="eyebrow">Institution &amp; Legal</p>
             <ul className="footer-links">
               {site.footerLinks.slice(4).map((slug) => (
                 <li key={slug}>
                   <Link href={`/${slug}`}>{pages[slug].title}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/privacy-policy">Privacy Policy</Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -96,7 +120,7 @@ export function Rise({ children }: { children: React.ReactNode }) {
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

@@ -145,4 +145,47 @@ export const site = {
     ],
     achievements: [] as { year: string; title: string; detail: string }[],
   },
+  testimonials: [
+    {
+      quote: "Structured clinical demonstrations and attentive faculty guidance help students build real confidence before stepping into hospital wards.",
+      author: "Parent Feedback Slot",
+      role: "B.Sc. Nursing Parent · Replace with verified quote",
+    },
+    {
+      quote: "Strong foundation in anatomy, nursing procedures, and patient ethics prepares graduates for multi-specialty hospital environments.",
+      author: "Clinical Mentor Slot",
+      role: "Associated Hospital · Replace with verified quote",
+    },
+    {
+      quote: "Clean laboratories, a supportive campus atmosphere, and clear academic mentoring make learning practical and approachable.",
+      author: "Alumni / Guardian Slot",
+      role: "Surajpur · Replace with verified quote",
+    },
+  ],
+  studentTalk: [
+    {
+      name: "Student Voice · Nursing",
+      program: "B.Sc. Nursing",
+      topic: "Skills Lab & Clinical Confidence",
+      quote: "Practicing procedures step-by-step in the Nursing Foundation Lab makes our first hospital posting calm and well-prepared.",
+    },
+    {
+      name: "Student Voice · Paramedical",
+      program: "Paramedical Sciences",
+      topic: "Diagnostic & Pathology Training",
+      quote: "Hands-on time with microscopes and lab instruments bridges classroom theory with real diagnostic workflows.",
+    },
+    {
+      name: "Student Voice · Campus Life",
+      program: "GNM / ANM",
+      topic: "Library, Canteen & Peer Support",
+      quote: "Having a quiet library, hygienic canteen dining, and approachable teachers keeps daily campus life balanced and focused.",
+    },
+  ],
+  canteenHighlights: [
+    { title: "Hygienic Fresh Kitchen", detail: "Clean preparation zones following strict food-safety and sanitation standards." },
+    { title: "Nutritious Student Meals", detail: "Balanced hot meals, snacks, and beverages tailored for busy clinical schedules." },
+    { title: "Comfortable Dining Hall", detail: "Bright, well-ventilated seating where students and faculty unwind between classes." },
+    { title: "Affordable & Monitored", detail: "Student-friendly pricing with regular quality checks by campus administration." },
+  ],
 };

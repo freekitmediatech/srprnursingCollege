@@ -6,7 +6,8 @@ export type PageShow =
   | "campus"
   | "student-life"
   | "recognition"
-  | "contact";
+  | "contact"
+  | "privacy-policy";
 
 export type Page = {
   title: string;
@@ -85,5 +86,28 @@ export const pages: Record<string, Page> = {
     intro: "Reach the admissions office for course enquiries, campus visits, and document guidance.",
     show: "contact",
     blocks: [],
+  },
+  "privacy-policy": {
+    title: "Privacy Policy",
+    intro: "How SRPR Nursing College collects, uses, and protects enquiry and website information.",
+    show: "privacy-policy",
+    blocks: [
+      {
+        heading: "1. Information we collect",
+        text: "When you submit an admission enquiry or contact our office, we may collect your name, phone number, email address, preferred programme, and academic query details solely to respond to your request.",
+      },
+      {
+        heading: "2. How information is used",
+        text: "Submitted details are used only for admission guidance, campus visit scheduling, eligibility verification, and official institutional communication. We never sell or rent student or parent data to third parties.",
+      },
+      {
+        heading: "3. Document & record security",
+        text: "Academic records and identity documents shared during admission are handled in accordance with university and regulatory council norms.",
+      },
+      {
+        heading: "4. Contact for privacy queries",
+        text: "For updates, corrections, or removal of your enquiry details, please contact the SRPR Nursing College administrative office via the official phone or email listed on our Contact page.",
+      },
+    ],
   },
 };
