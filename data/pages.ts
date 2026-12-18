@@ -1,16 +1,89 @@
-export type Page = { title: string; intro: string; blocks: { heading: string; text: string }[]; show?: "programs" | "faculty" | "contact" };
+export type PageShow =
+  | "about"
+  | "programs"
+  | "admissions"
+  | "faculty"
+  | "campus"
+  | "student-life"
+  | "recognition"
+  | "contact";
+
+export type Page = {
+  title: string;
+  intro: string;
+  blocks: { heading: string; text: string }[];
+  show?: PageShow;
+};
+
 export const pages: Record<string, Page> = {
-  about: { title: "About the college", intro: "A nursing college serving Surajpur and the surrounding region.", blocks: [
-    { heading: "Our aim", text: "To prepare nurses who are competent, attentive and respectful of every patient." },
-    { heading: "Recognition and affiliation", text: "Details will be published once verified." } ] },
-  programmes: { title: "Programmes", intro: "Proposed courses, awaiting official confirmation.", show: "programs", blocks: [] },
-  admissions: { title: "Admissions", intro: "How applying will work. Dates are to be announced.", blocks: [
-    { heading: "1. Enquire", text: "Ask the college which programmes are open and what you need to be eligible." },
-    { heading: "2. Apply", text: "Submit the application with your academic and identity documents." },
-    { heading: "3. Verify and enrol", text: "Follow the counselling and document checks that apply to your programme." } ] },
-  faculty: { title: "Faculty", intro: "The people who teach and supervise.", show: "faculty", blocks: [] },
-  campus: { title: "Campus and clinical learning", intro: "Facility details and photographs are awaiting verification.", blocks: [
-    { heading: "Skills laboratory", text: "Information pending." }, { heading: "Library", text: "Information pending." },
-    { heading: "Clinical training", text: "Hospital training arrangements will be listed once confirmed." } ] },
-  contact: { title: "Contact", intro: "Official contact details for enquiries.", show: "contact", blocks: [] },
+  about: {
+    title: "About the college",
+    intro: "A nursing and paramedical institution in Surajpur, Chhattisgarh, committed to clinical rigour and compassionate care.",
+    show: "about",
+    blocks: [
+      {
+        heading: "Institution & background",
+        text: "SRPR Nursing College is being established to expand access to structured, practice-led nursing and allied health education in Surajpur and neighbouring districts.",
+      },
+      {
+        heading: "Management & trust",
+        text: "Full details of the governing trust/society, year of establishment, and institutional registration will be published here upon verification.",
+      },
+    ],
+  },
+  programmes: {
+    title: "Programmes",
+    intro: "Nursing and paramedical courses designed around clinical competence. Confirmations, intake, and brochures are updated as approvals are finalised.",
+    show: "programs",
+    blocks: [],
+  },
+  admissions: {
+    title: "Admissions & fees",
+    intro: "A transparent guide to eligibility, application steps, fee structure, and scholarship options.",
+    show: "admissions",
+    blocks: [
+      {
+        heading: "1. Enquire & verify eligibility",
+        text: "Review the programme criteria or speak with the admissions desk to confirm academic prerequisites and age norms.",
+      },
+      {
+        heading: "2. Submit application",
+        text: "Complete the application form with academic marksheets, transfer/migration certificates, and identity documents.",
+      },
+      {
+        heading: "3. Counselling & enrolment",
+        text: "Attend counselling and original document verification as notified for the current academic session.",
+      },
+    ],
+  },
+  faculty: {
+    title: "Faculty & departments",
+    intro: "Experienced educators, clinical instructors, and Heads of Department guiding classroom and bedside learning.",
+    show: "faculty",
+    blocks: [],
+  },
+  campus: {
+    title: "Campus & clinical training",
+    intro: "Dedicated nursing laboratories, academic spaces, residential facilities, and associated hospital postings.",
+    show: "campus",
+    blocks: [],
+  },
+  "student-life": {
+    title: "Student development",
+    intro: "Placement assistance, community health outreach, workshops, cultural life, and sports.",
+    show: "student-life",
+    blocks: [],
+  },
+  recognition: {
+    title: "Recognition & documents",
+    intro: "Official approvals, university affiliation letters, and regulatory compliance records.",
+    show: "recognition",
+    blocks: [],
+  },
+  contact: {
+    title: "Contact & admissions desk",
+    intro: "Reach the admissions office for course enquiries, campus visits, and document guidance.",
+    show: "contact",
+    blocks: [],
+  },
 };
